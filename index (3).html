@@ -1,0 +1,497 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Nunito:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cream:#fdf8f3;--blush:#f5e6dc;--rose:#d4897a;--deep-rose:#b5604e;--sage:#7a9e87;--pine:#3d6b4f;--warm-text:#3a2e2a;--muted:#8a7a72;--border:#e8ddd6;
+}
+.pp{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--warm-text);}
+
+/* ANNOUNCE */
+.announce{background:var(--pine);color:#fff;text-align:center;padding:9px;font-size:12.5px;letter-spacing:.3px;}
+.announce span{color:#c8e6c9;font-weight:600;}
+
+/* NAV */
+.nav{background:#fff;border-bottom:1px solid var(--border);padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px;position:sticky;top:0;z-index:100;}
+.nav-logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:var(--pine);letter-spacing:.5px;}
+.nav-logo em{color:var(--rose);font-style:normal;}
+.nav-links{display:flex;gap:32px;align-items:center;}
+.nav-link{font-size:13px;font-weight:600;color:var(--warm-text);text-decoration:none;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;padding:4px 0;border-bottom:2px solid transparent;}
+.nav-link:hover,.nav-link.active{color:var(--pine);border-bottom-color:var(--rose);}
+.nav-link.sale{color:var(--deep-rose);}
+.nav-right{display:flex;gap:14px;align-items:center;}
+.nav-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;color:var(--muted);}
+.nav-btn:hover{border-color:var(--rose);color:var(--rose);}
+.cart-pill{background:var(--pine);color:#fff;border:none;border-radius:20px;padding:8px 18px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:580px;overflow:hidden;}
+.hero-left{background:var(--blush);padding:80px 60px;display:flex;flex-direction:column;justify-content:center;}
+.hero-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2.5px;color:var(--pine);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.hero-eyebrow::before{content:'';display:inline-block;width:24px;height:2px;background:var(--rose);}
+.hero-title{font-family:'Playfair Display',serif;font-size:58px;line-height:1.08;color:var(--warm-text);margin-bottom:20px;}
+.hero-title em{color:var(--pine);font-style:italic;}
+.hero-sub{font-size:16px;color:var(--muted);line-height:1.7;max-width:380px;margin-bottom:36px;}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;}
+.btn-pine{background:var(--pine);color:#fff;padding:14px 30px;border-radius:30px;font-size:14px;font-weight:600;cursor:pointer;border:none;letter-spacing:.3px;}
+.btn-outline{background:transparent;color:var(--pine);padding:13px 30px;border-radius:30px;font-size:14px;font-weight:600;cursor:pointer;border:2px solid var(--pine);}
+.hero-badges{display:flex;gap:20px;margin-top:40px;}
+.hero-badge-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);}
+.hero-badge-icon{width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;border:1px solid var(--border);}
+.hero-right{position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;}
+.hero-tag{position:absolute;bottom:30px;left:30px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 4px 20px rgba(0,0,0,.12);display:flex;align-items:center;gap:12px;}
+.hero-tag-txt .t1{font-size:13px;font-weight:600;color:var(--warm-text);}
+.hero-tag-txt .t2{font-size:12px;color:var(--muted);}
+
+/* CATEGORY STRIP */
+.cat-strip{padding:56px 48px;}
+.section-label{font-size:11px;text-transform:uppercase;letter-spacing:2.5px;color:var(--rose);font-weight:600;margin-bottom:8px;}
+.section-title{font-family:'Playfair Display',serif;font-size:38px;color:var(--warm-text);margin-bottom:32px;}
+.section-title em{color:var(--pine);font-style:italic;}
+.cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+.cat-card{border-radius:18px;overflow:hidden;cursor:pointer;position:relative;aspect-ratio:.85;border:2px solid transparent;transition:border-color .2s;}
+.cat-card:hover{border-color:var(--rose);}
+.cat-card img{width:100%;height:100%;object-fit:cover;display:block;}
+.cat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(30,20,15,.65) 0%,transparent 55%);}
+.cat-info{position:absolute;bottom:0;left:0;right:0;padding:18px 16px;}
+.cat-name{font-family:'Playfair Display',serif;font-size:17px;color:#fff;font-weight:600;}
+.cat-count{font-size:11px;color:rgba(255,255,255,.75);margin-top:3px;}
+.cat-pill{display:inline-block;background:var(--rose);color:#fff;font-size:10px;font-weight:600;padding:3px 10px;border-radius:10px;margin-bottom:5px;letter-spacing:.5px;text-transform:uppercase;}
+
+/* FEATURE BAND */
+.feature-band{background:var(--pine);display:grid;grid-template-columns:repeat(4,1fr);padding:32px 48px;gap:24px;}
+.feature-item{display:flex;align-items:center;gap:14px;}
+.feature-icon{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.feature-text .f1{font-size:14px;font-weight:600;color:#fff;}
+.feature-text .f2{font-size:12px;color:rgba(255,255,255,.65);margin-top:2px;}
+
+/* PRODUCTS */
+.products-section{padding:56px 48px;}
+.section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px;}
+.view-all{font-size:13px;font-weight:600;color:var(--pine);text-decoration:none;cursor:pointer;display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--pine);padding-bottom:2px;}
+.filter-row{display:flex;gap:8px;margin-bottom:28px;}
+.pill{padding:8px 18px;border-radius:20px;border:1.5px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;background:#fff;color:var(--muted);}
+.pill.active{background:var(--pine);color:#fff;border-color:var(--pine);}
+.pill:hover:not(.active){border-color:var(--rose);color:var(--rose);}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;}
+.prod-card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--border);cursor:pointer;}
+.prod-img{position:relative;aspect-ratio:.9;overflow:hidden;background:var(--blush);}
+.prod-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s;}
+.prod-card:hover .prod-img img{transform:scale(1.04);}
+.prod-badge{position:absolute;top:12px;left:12px;font-size:10px;font-weight:700;padding:4px 10px;border-radius:10px;text-transform:uppercase;letter-spacing:.5px;}
+.badge-new{background:var(--pine);color:#fff;}
+.badge-hot{background:var(--rose);color:#fff;}
+.badge-sale{background:#e24b4a;color:#fff;}
+.badge-pre{background:#fff;color:var(--pine);border:1.5px solid var(--pine);}
+.prod-fav{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;border:1px solid var(--border);}
+.prod-info{padding:14px 16px 16px;}
+.prod-cat{font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--rose);font-weight:600;margin-bottom:4px;}
+.prod-name{font-size:14px;font-weight:600;color:var(--warm-text);margin-bottom:8px;line-height:1.4;}
+.prod-foot{display:flex;align-items:center;justify-content:space-between;}
+.prod-price{font-family:'Playfair Display',serif;font-size:19px;color:var(--pine);font-weight:600;}
+.prod-old{font-size:11px;color:var(--muted);text-decoration:line-through;}
+.prod-stars{font-size:11px;color:var(--rose);margin-bottom:4px;}
+.add-to-cart{background:var(--pine);color:#fff;border:none;border-radius:10px;width:32px;height:32px;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+
+/* SETS SPOTLIGHT */
+.sets-spotlight{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;min-height:520px;}
+.sets-left{padding:70px 60px;background:var(--blush);display:flex;flex-direction:column;justify-content:center;}
+.sets-title{font-family:'Playfair Display',serif;font-size:48px;line-height:1.1;margin-bottom:16px;}
+.sets-desc{font-size:15px;color:var(--muted);line-height:1.7;max-width:360px;margin-bottom:32px;}
+.sets-colors{display:flex;gap:10px;margin-bottom:30px;}
+.swatch{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer;}
+.swatch.active{border-color:var(--pine);}
+.sets-right{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--border);}
+.sets-img{overflow:hidden;}
+.sets-img img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .4s;}
+.sets-img:hover img{transform:scale(1.05);}
+
+/* SPORTS BAND */
+.sports-band{padding:56px 48px;background:#fff;}
+.sports-scroll{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;}
+.sports-scroll::-webkit-scrollbar{display:none;}
+.sport-card{flex-shrink:0;width:160px;background:var(--cream);border-radius:16px;border:1.5px solid var(--border);padding:20px 14px;text-align:center;cursor:pointer;}
+.sport-card:hover{border-color:var(--rose);}
+.sport-icon{font-size:30px;margin-bottom:10px;}
+.sport-name{font-size:13px;font-weight:600;color:var(--warm-text);}
+.sport-count{font-size:11px;color:var(--muted);margin-top:3px;}
+
+/* REVIEWS */
+.reviews-section{padding:56px 48px;background:var(--blush);}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.review-card{background:#fff;border-radius:18px;padding:22px;border:1px solid var(--border);}
+.rev-stars{color:var(--rose);font-size:14px;margin-bottom:10px;}
+.rev-text{font-size:13.5px;color:var(--warm-text);line-height:1.65;margin-bottom:16px;font-style:italic;}
+.rev-footer{display:flex;align-items:center;gap:10px;}
+.rev-avatar{width:36px;height:36px;border-radius:50%;background:var(--blush);border:2px solid var(--rose);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--deep-rose);flex-shrink:0;}
+.rev-name{font-size:13px;font-weight:600;color:var(--warm-text);}
+.rev-product{font-size:11px;color:var(--muted);}
+.reviews-total{text-align:center;margin-bottom:36px;}
+.reviews-total .big{font-family:'Playfair Display',serif;font-size:54px;color:var(--pine);}
+.reviews-total .sub{font-size:14px;color:var(--muted);}
+
+/* ABOUT */
+.about-section{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;}
+.about-img{position:relative;min-height:440px;}
+.about-img img{width:100%;height:100%;object-fit:cover;display:block;}
+.about-content{padding:70px 60px;background:#fff;display:flex;flex-direction:column;justify-content:center;}
+.about-quote{font-family:'Playfair Display',serif;font-size:28px;font-style:italic;color:var(--warm-text);line-height:1.4;margin-bottom:20px;}
+.about-text{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:28px;}
+.about-stats{display:flex;gap:36px;}
+.astat-num{font-family:'Playfair Display',serif;font-size:38px;color:var(--pine);}
+.astat-lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+
+/* EMAIL */
+.email-section{background:var(--pine);padding:64px 48px;text-align:center;}
+.email-title{font-family:'Playfair Display',serif;font-size:40px;color:#fff;margin-bottom:10px;}
+.email-sub{font-size:15px;color:rgba(255,255,255,.7);margin-bottom:32px;}
+.email-form{display:flex;gap:10px;max-width:480px;margin:0 auto;}
+.email-input{flex:1;padding:14px 20px;border-radius:30px;border:none;font-size:14px;font-family:'Nunito',sans-serif;outline:none;background:#fff;color:var(--warm-text);}
+.email-btn{background:var(--rose);color:#fff;padding:14px 28px;border-radius:30px;border:none;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;}
+
+/* FOOTER */
+.footer{background:var(--warm-text);padding:64px 48px 32px;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.footer-logo{font-family:'Playfair Display',serif;font-size:28px;color:#fff;margin-bottom:14px;}
+.footer-logo em{color:var(--rose);font-style:normal;}
+.footer-desc{font-size:13px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:20px;}
+.footer-socials{display:flex;gap:10px;}
+.social-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;color:rgba(255,255,255,.6);}
+.social-btn:hover{border-color:var(--rose);color:var(--rose);}
+.footer-heading{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.4);margin-bottom:18px;}
+.footer-links{display:flex;flex-direction:column;gap:10px;}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.65);text-decoration:none;cursor:pointer;}
+.footer-links a:hover{color:var(--rose);}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;display:flex;justify-content:space-between;align-items:center;}
+.footer-copy{font-size:12px;color:rgba(255,255,255,.35);}
+.payment-icons{display:flex;gap:8px;}
+.pay-tag{font-size:10px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.45);padding:4px 10px;border-radius:5px;border:1px solid rgba(255,255,255,.12);}
+</style>
+
+<div class="pp">
+
+  <!-- ANNOUNCE -->
+  <div class="announce">🌸 Free Shipping on orders over <span>$85</span> &nbsp;·&nbsp; Orders ship in 4–6 business days &nbsp;·&nbsp; Questions? Email <span>hello@poppypine.com</span></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-logo">Poppy <em>&</em> Pine</div>
+    <div class="nav-links">
+      <span class="nav-link active">New Arrivals</span>
+      <span class="nav-link">Top Sellers</span>
+      <span class="nav-link">Collections</span>
+      <span class="nav-link">Clothing</span>
+      <span class="nav-link">Accessories</span>
+      <span class="nav-link">Hats</span>
+      <span class="nav-link sale">Sale ✦</span>
+    </div>
+    <div class="nav-right">
+      <div class="nav-btn">🔍</div>
+      <div class="nav-btn">👤</div>
+      <button class="cart-pill">🛒 Cart (0)</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Spring 2025 Collection</div>
+      <div class="hero-title">Style That<br>Feels Like <em>You.</em></div>
+      <p class="hero-sub">Playful, uplifting women's apparel designed by a mom of three. From graphic tees to matching sets — wear what makes you smile.</p>
+      <div class="hero-actions">
+        <button class="btn-pine">Shop New Arrivals</button>
+        <button class="btn-outline">View Matching Sets</button>
+      </div>
+      <div class="hero-badges">
+        <div class="hero-badge-item"><div class="hero-badge-icon">⭐</div>4.9 · 1,500+ Reviews</div>
+        <div class="hero-badge-item"><div class="hero-badge-icon">👗</div>Women-Owned Brand</div>
+        <div class="hero-badge-item"><div class="hero-badge-icon">🌿</div>Screen-Printed Quality</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img id="heroImg" src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=900&q=85" alt="Poppy & Pine style" />
+      <div class="hero-tag">
+        <div style="font-size:22px;">🌸</div>
+        <div class="hero-tag-txt">
+          <div class="t1">Polka Dot Sweatsuit Set</div>
+          <div class="t2">From $124 · Best Seller ★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEATURE BAND -->
+  <div class="feature-band">
+    <div class="feature-item"><div class="feature-icon">🚚</div><div class="feature-text"><div class="f1">Free Shipping $85+</div><div class="f2">Ships in 4–6 business days</div></div></div>
+    <div class="feature-item"><div class="feature-icon">↩️</div><div class="feature-text"><div class="f1">Hassle-Free Returns</div><div class="f2">Easy exchanges & refunds</div></div></div>
+    <div class="feature-item"><div class="feature-icon">🎨</div><div class="feature-text"><div class="f1">Screen-Printed Quality</div><div class="f2">Vibrant, wash-resistant prints</div></div></div>
+    <div class="feature-item"><div class="feature-icon">💛</div><div class="feature-text"><div class="f1">Women-Owned Since 2014</div><div class="f2">Made with heart, by a mom of three</div></div></div>
+  </div>
+
+  <!-- SHOP BY CATEGORY -->
+  <div class="cat-strip">
+    <div class="section-label">Browse</div>
+    <div class="section-title">Shop by <em>Category</em></div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?w=500&q=80" alt="Clothing" />
+        <div class="cat-overlay"></div>
+        <div class="cat-info"><span class="cat-pill">Most Popular</span><div class="cat-name">Clothing</div><div class="cat-count">Sets · Mock Necks · Graphic Tees</div></div>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?w=500&q=80" alt="Accessories" />
+        <div class="cat-overlay"></div>
+        <div class="cat-info"><div class="cat-name">Accessories</div><div class="cat-count">Earrings · Necklaces · Bags</div></div>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1588117305388-c2631a279f82?w=500&q=80" alt="Hats" />
+        <div class="cat-overlay"></div>
+        <div class="cat-info"><span class="cat-pill">New Drops</span><div class="cat-name">Hats</div><div class="cat-count">Truckers · Baseball Caps</div></div>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1571945153237-4929e783af4a?w=500&q=80" alt="Sports" />
+        <div class="cat-overlay"></div>
+        <div class="cat-info"><div class="cat-name">Sports</div><div class="cat-count">Football · Baseball · Pickleball</div></div>
+      </div>
+      <div class="cat-card">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80" alt="Sale" />
+        <div class="cat-overlay"></div>
+        <div class="cat-info"><span class="cat-pill">Up to 40% off</span><div class="cat-name">Sale</div><div class="cat-count">Limited time deals</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEST SELLERS -->
+  <div class="products-section" style="padding-top:0;">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Customer Favourites</div>
+        <div class="section-title" style="margin-bottom:0;">Best <em>Sellers</em></div>
+      </div>
+      <a class="view-all">Shop All →</a>
+    </div>
+    <div class="filter-row">
+      <button class="pill active">All</button>
+      <button class="pill">Hats</button>
+      <button class="pill">Sets</button>
+      <button class="pill">Tees</button>
+      <button class="pill">Accessories</button>
+      <button class="pill">Faith</button>
+      <button class="pill">Sports</button>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card">
+        <div class="prod-img">
+          <img src="https://images.unsplash.com/photo-1588117305388-c2631a279f82?w=500&q=80" alt="Hat" />
+          <span class="prod-badge badge-hot">🔥 Hot</span>
+          <div class="prod-fav">🤍</div>
+        </div>
+        <div class="prod-info">
+          <div class="prod-cat">Hats</div>
+          <div class="prod-stars">★★★★★ (30)</div>
+          <div class="prod-name">Sought The Lord Trucker Hat</div>
+          <div class="prod-foot"><div><div class="prod-price">$40.00</div></div><button class="add-to-cart">+</button></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80" alt="Sweatsuit" />
+          <span class="prod-badge badge-new">New</span>
+          <div class="prod-fav">🤍</div>
+        </div>
+        <div class="prod-info">
+          <div class="prod-cat">Matching Sets</div>
+          <div class="prod-stars">★★★★★ (21)</div>
+          <div class="prod-name">Polka Dot Sweatsuit Set — Hoodie & Sweatpants</div>
+          <div class="prod-foot"><div><div class="prod-price">From $124</div></div><button class="add-to-cart">+</button></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          <img src="https://images.unsplash.com/photo-1594938298603-c8148c4b4d17?w=500&q=80" alt="Baseball Pants" />
+          <span class="prod-badge badge-pre">Pre-Order</span>
+          <div class="prod-fav">🤍</div>
+        </div>
+        <div class="prod-info">
+          <div class="prod-cat">Bottoms</div>
+          <div class="prod-stars">★★★★★ (1)</div>
+          <div class="prod-name">Baseball Denim Pants</div>
+          <div class="prod-foot"><div><div class="prod-price">$59.00</div></div><button class="add-to-cart">+</button></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&q=80" alt="Crop Sweatshirt" />
+          <span class="prod-badge badge-hot">🔥 Hot</span>
+          <div class="prod-fav">🤍</div>
+        </div>
+        <div class="prod-info">
+          <div class="prod-cat">Clothing</div>
+          <div class="prod-stars">★★★★★ (14)</div>
+          <div class="prod-name">Polka Dot Crop Sweatshirt</div>
+          <div class="prod-foot"><div><div class="prod-price">From $58.00</div></div><button class="add-to-cart">+</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MATCHING SETS SPOTLIGHT -->
+  <div class="sets-spotlight">
+    <div class="sets-left">
+      <div class="section-label">The Signature Collection</div>
+      <div class="sets-title">Matching<br><em style="color:var(--pine);font-style:italic;">Sets You'll</em><br>Live In.</div>
+      <p class="sets-desc">Mix, match, and move in comfort. Our polka dot sweatsuits come in beautiful colorways — cozy enough for the couch, cute enough for carpool.</p>
+      <div class="sets-colors">
+        <div class="swatch active" style="background:#1a1a1a;"></div>
+        <div class="swatch" style="background:#b5604e;"></div>
+        <div class="swatch" style="background:#7a9e87;"></div>
+        <div class="swatch" style="background:#7a8bb5;"></div>
+        <div class="swatch" style="background:#c4a882;"></div>
+      </div>
+      <button class="btn-pine" style="width:fit-content;">Shop All Sets</button>
+    </div>
+    <div class="sets-right">
+      <div class="sets-img"><img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?w=500&q=80" alt="Set 1" /></div>
+      <div class="sets-img"><img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=80" alt="Set 2" /></div>
+      <div class="sets-img"><img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=500&q=80" alt="Set 3" /></div>
+      <div class="sets-img"><img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=500&q=80" alt="Set 4" /></div>
+    </div>
+  </div>
+
+  <!-- SPORTS SECTION -->
+  <div class="sports-band">
+    <div class="section-header" style="margin-bottom:24px;">
+      <div>
+        <div class="section-label">Cheer in Style</div>
+        <div class="section-title" style="margin-bottom:0;">Shop by <em>Sport</em></div>
+      </div>
+      <a class="view-all">All Sports →</a>
+    </div>
+    <div class="sports-scroll">
+      <div class="sport-card"><div class="sport-icon">🏈</div><div class="sport-name">Football</div><div class="sport-count">32 styles</div></div>
+      <div class="sport-card"><div class="sport-icon">⚾</div><div class="sport-name">Baseball</div><div class="sport-count">48 styles</div></div>
+      <div class="sport-card"><div class="sport-icon">🏀</div><div class="sport-name">Basketball</div><div class="sport-count">24 styles</div></div>
+      <div class="sport-card"><div class="sport-icon">🥎</div><div class="sport-name">Softball</div><div class="sport-count">18 styles</div></div>
+      <div class="sport-card"><div class="sport-icon">🏐</div><div class="sport-name">Volleyball</div><div class="sport-count">14 styles</div></div>
+      <div class="sport-card"><div class="sport-icon">⚽</div><div class="sport-name">Soccer</div><div class="sport-count">16 styles</div></div>
+      <div class="sport-card"><div class="sport-icon">🎾</div><div class="sport-name">Tennis</div><div class="sport-count">12 styles</div></div>
+      <div class="sport-card"><div class="sport-icon">🏓</div><div class="sport-name">Pickleball</div><div class="sport-count">10 styles</div></div>
+      <div class="sport-card"><div class="sport-icon">🤼</div><div class="sport-name">Wrestling</div><div class="sport-count">8 styles</div></div>
+      <div class="sport-card"><div class="sport-icon">⛳</div><div class="sport-name">Golf</div><div class="sport-count">15 styles</div></div>
+    </div>
+  </div>
+
+  <!-- REVIEWS -->
+  <div class="reviews-section">
+    <div class="reviews-total">
+      <div class="big">4.9 ★</div>
+      <div class="sub">from 1,589 verified reviews</div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"The Best Pair of Sweats I Own! I love my maroon and pink sweat set so much that I had to have another set! So comfortable and flattering — I received so many compliments!"</p>
+        <div class="rev-footer"><div class="rev-avatar">LG</div><div><div class="rev-name">London G.</div><div class="rev-product">Polka Dot Sweatsuit Set · Apr 2026</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"Pulled this hat out of the box and straight onto my head — it is so cuuuuute!!! New fav hat has entered the building! Ordering more immediately."</p>
+        <div class="rev-footer"><div class="rev-avatar">Li</div><div><div class="rev-name">Lindsey</div><div class="rev-product">What's The Best Hat · Apr 2026</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="rev-stars">★★★★★</div>
+        <p class="rev-text">"I get so many compliments on it. I love the quality and obviously the design. This is one of the cutest hats I've ever owned — already ordered two more!"</p>
+        <div class="rev-footer"><div class="rev-avatar">KP</div><div><div class="rev-name">Kristen P.</div><div class="rev-product">Sought The Lord Hat · Apr 2026</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <div class="about-section">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=800&q=85" alt="About Poppy & Pine" />
+    </div>
+    <div class="about-content">
+      <div class="section-label">Our Story</div>
+      <div class="about-quote">"Founded in a bedroom. Built with love. Worn with joy."</div>
+      <p class="about-text">Poppy & Pine is a woman-owned business led by a mother of three boys, dedicated to creating uplifting, playful, and comfortable apparel. Founded over a decade ago, we've grown from a humble start into a trailblazing women's graphic brand — but our heart hasn't changed one bit.</p>
+      <div class="about-stats">
+        <div><div class="astat-num">10+</div><div class="astat-lbl">Years in Business</div></div>
+        <div><div class="astat-num">1,589</div><div class="astat-lbl">Happy Reviews</div></div>
+        <div><div class="astat-num">500+</div><div class="astat-lbl">Unique Styles</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EMAIL SIGNUP -->
+  <div class="email-section">
+    <div class="email-title">Join the Poppy & Pine Family</div>
+    <p class="email-sub">Subscribe for exclusive offers, new arrivals, and a little sunshine in your inbox.</p>
+    <div class="email-form">
+      <input class="email-input" type="email" placeholder="Your email address" />
+      <button class="email-btn">Subscribe 🌸</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Poppy <em style="color:var(--rose);">&</em> Pine</div>
+        <p class="footer-desc">Uplifting, playful women's apparel made with heart. Woman-owned since 2014. We're so happy you're here.</p>
+        <div class="footer-socials">
+          <div class="social-btn">f</div>
+          <div class="social-btn">📸</div>
+          <div class="social-btn">📌</div>
+          <div class="social-btn">▶</div>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Shop</div>
+        <div class="footer-links">
+          <a>New Arrivals</a><a>Top Sellers</a><a>Clothing</a><a>Hats</a><a>Accessories</a><a>Matching Sets</a><a>Sale</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Help</div>
+        <div class="footer-links">
+          <a>Track My Order</a><a>Shipping Policy</a><a>Returns & Exchanges</a><a>FAQ</a><a>Size Guide</a><a>Contact Us</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Company</div>
+        <div class="footer-links">
+          <a>About Us</a><a>Model Info</a><a>Wholesale</a><a>Gift Cards</a><a>Privacy Policy</a><a>Cancellation Policy</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2026 Poppy & Pine — All rights reserved.</div>
+      <div class="payment-icons">
+        <div class="pay-tag">VISA</div><div class="pay-tag">MC</div><div class="pay-tag">Amex</div><div class="pay-tag">PayPal</div><div class="pay-tag">Apple Pay</div><div class="pay-tag">Shop Pay</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.pill').forEach(p=>{
+  p.addEventListener('click',function(){
+    document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+document.querySelectorAll('.nav-link').forEach(l=>{
+  l.addEventListener('click',function(){
+    document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+document.querySelectorAll('.swatch').forEach(s=>{
+  s.addEventListener('click',function(){
+    document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
